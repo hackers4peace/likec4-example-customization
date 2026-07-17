@@ -6,7 +6,7 @@ model {
       }
     }
   }
-  userAs = ThreatContainer 'C1 End User Auth / IdP' {
+  userAs = ThreatContainer 'C2 End User Auth / IdP' {
     as = Process 'P2 End User Authorization Server / IdP' {
       metadata {
         _shape 'process'
@@ -22,7 +22,7 @@ model {
     }
   }
 
-  app = ThreatContainer 'C2 Application Provider' {
+  app = ThreatContainer 'C3 Application Provider' {
     client = Process 'P3 Application' {
       metadata {
         _shape 'process'
@@ -30,7 +30,7 @@ model {
     }
   }
 
-  owner = ThreatContainer 'C3 Resource Owner' {
+  owner = ThreatContainer 'C4 Resource Owner' {
     storage = Process 'P4 Resource Server' {
       metadata {
         _shape 'process'
