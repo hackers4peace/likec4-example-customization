@@ -12,7 +12,6 @@ const renderNodes = {
   element: ElementNode,
 } satisfies NodeRenderers
 
-
 function App() {
   // Use the hash to navigate to a specific view
   const [hash, setHash] = useHash()
@@ -39,6 +38,10 @@ function App() {
       dynamicViewVariant='sequence'
       enableRelationshipBrowser={false}
       enableRelationshipDetails={false}
+      // Spawns the editor actor so manual-layout edits persist via <EditorProvider/>.
+      enableCompareWithLatest
+      // NOTE: do not pass reactFlowProps.nodesDraggable here — it overrides
+      // the bundled lock-icon gating (diagram.toggleFeature("ReadOnly")).
       onNavigateTo={(id) => setHash(`#${id}`)}
       onCanvasClick={() => close}
       renderNodes={renderNodes}
